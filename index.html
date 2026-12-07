@@ -787,6 +787,7 @@
 
 <script>
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyncmhFCsZaOSBEm634BWFQim9wrAdGr1Ii1W5Qq7TQesgfr8eIRSYrEJ3bUPk-n9ytwg/exec';
+  var MAILER_URL = '';
 
   // Mirrors the "Sample Load" sheet: panel -> tests; kits (bold rows) carry their own targets.
   var PANELS = [
@@ -1058,6 +1059,15 @@
     var btn = $('b1');
     btn.disabled = true;
     btn.innerHTML = '<div class="spin"></div><span>Submitting…</span>';
+
+    if (MAILER_URL) {
+      fetch(MAILER_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ title: payload.title, name: payload.name, email: payload.email, institute: payload.institute })
+      }).catch(function () {});
+    }
 
     fetch(APPS_SCRIPT_URL, {
       method: 'POST',
