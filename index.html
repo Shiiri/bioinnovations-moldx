@@ -933,13 +933,18 @@
   function refreshTotals() {
     var grand = 0, filledPanels = 0;
     PANELS.forEach(function (p, pi) {
-      var total = toInt($('pt' + pi).value);
+      var pt = $('pt' + pi);
       var sum = 0, any = false;
       document.querySelectorAll('.num.t[data-p="' + pi + '"]').forEach(function (inp) {
         var n = toInt(inp.value);
         if (inp.value !== '') any = true;
         if (inp.dataset.level !== 'target') sum += n;
       });
+      // Panel total follows the tests entered, unless the user typed a larger total themselves.
+      if (pt.dataset.manual !== '1') pt.value = sum ? String(sum) : '';
+      else if (sum > toInt(pt.value) && document.activeElement !== pt) pt.value = String(sum);
+      pt.classList.toggle('has', toInt(pt.value) > 0);
+      var total = toInt(pt.value);
       $('ps' + pi).textContent = sum;
       var filled = total > 0 || any;
       $('p' + pi).classList.toggle('filled', filled);
@@ -957,10 +962,12 @@
       var clean = inp.value.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
       if (clean !== inp.value) inp.value = clean;
       inp.classList.toggle('has', clean !== '' && clean !== '0');
+      if (inp.classList.contains('pt')) inp.dataset.manual = clean ? '1' : '';
       $('e1').textContent = '';
       refreshTotals();
     });
   });
+  document.querySelectorAll('.num.pt').forEach(function (inp) { inp.addEventListener('blur', refreshTotals); });
   ['cpt_qual', 'cpt_quant'].forEach(function (id) {
     $(id).addEventListener('input', function () {
       var clean = $(id).value.replace(/[^\d.]/g, '');
@@ -1098,6 +1105,7 @@
     document.querySelectorAll('#s1 input[type=text], #s1 input[type=tel], #s1 input[type=email], #s1 textarea').forEach(function (el) { el.value = ''; el.classList.remove('has', 'bad'); });
     document.querySelectorAll('#s1 input[type=radio], #s1 input[type=checkbox]').forEach(function (el) { el.checked = false; });
     document.querySelectorAll('.panel.open').forEach(function (el) { el.classList.remove('open'); el.querySelector('.lbl').textContent = 'Show tests'; });
+    document.querySelectorAll('.num.pt').forEach(function (el) { el.dataset.manual = ''; });
     refreshTotals();
     syncWorkflow();
     $('b1').disabled = false;
