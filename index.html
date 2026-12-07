@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04102b">
+<title>Bioinnovations | Let's Talk Infectious Disease MolDx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#04102b;
+    --navy2:#0b2250;
+    --navy3:#153875;
+    --green:#5fb347;
+    --green2:#2f8f46;
+    --lime:#8cc63f;
+    --teal:#0e7c7b;
+    --mint:#edf8ee;
+    --line:#c9d5e4;
+    --muted:#4d5d72;
+    --ink:#0c1730;
+    --err:#d93025;
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; }
+  body {
+    font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    background-color:#eef4f8;
+    background-image:
+      radial-gradient(950px 520px at 100% 0%, rgba(140,198,63,.22), transparent 58%),
+      radial-gradient(820px 540px at 0% 18%, rgba(14,124,123,.14), transparent 56%),
+      radial-gradient(700px 500px at 50% 100%, rgba(4,16,43,.10), transparent 60%),
+      radial-gradient(rgba(4,16,43,.06) 1px, transparent 1px);
+    background-size:100% 100%, 100% 100%, 100% 100%, 24px 24px;
+    background-attachment:fixed;
+  }
+  .wrap {
+    width:100%;
+    max-width:880px;
+    margin:0 auto;
+    padding:18px 16px calc(56px + env(safe-area-inset-bottom));
+  }
+
+  /* Hero */
+  .hero {
+    position:relative;
+    border-radius:24px;
+    overflow:hidden;
+    color:#fff;
+    background:
+      linear-gradient(90deg, rgba(4,16,43,.88) 0%, rgba(4,16,43,.55) 45%, rgba(4,16,43,0) 100%),
+      linear-gradient(180deg, rgba(4,16,43,.45) 0%, transparent 35%),
+      url('hero.jpg') center / cover no-repeat,
+      #04102b;
+    box-shadow:0 22px 50px -18px rgba(4,16,43,.45), 0 0 0 1px rgba(255,255,255,.15) inset;
+  }
+  .hero::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size:18px 18px;
+    pointer-events:none;
+  }
+  .hero-grid {
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr;
+    align-items:start;
+    min-height:340px;
+  }
+  .hero-text { padding:22px 26px 28px; z-index:2; max-width:560px; }
+  .hero-top { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:26px; }
+  .logo-pill {
+    display:inline-flex;
+    align-items:center;
+    background:rgba(4,16,43,.42);
+    backdrop-filter:blur(8px);
+    padding:8px 14px 8px 8px;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,.28);
+    box-shadow:0 10px 24px -10px rgba(0,0,0,.5);
+  }
+  .logo-pill img { height:50px; width:auto; display:block; }
+  .pill {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:13.5px;
+    font-weight:700;
+    padding:7px 13px;
+    border-radius:999px;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.22);
+    color:#fff;
+  }
+  .pill.green { background:rgba(47,143,70,.85); border-color:rgba(155,232,140,.45); }
+  .pill svg { width:15px; height:15px; }
+  .meta-pills { display:flex; gap:8px; flex-wrap:wrap; margin-top:18px; }
+  .hero-kicker {
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:.04em;
+    color:#c5f19a;
+    margin-bottom:10px;
+  }
+  .hero-kicker::before {
+    content:'';
+    width:28px;
+    height:3px;
+    border-radius:3px;
+    background:linear-gradient(90deg, #8cc63f, #3ad4c8);
+  }
+  .hero h1 {
+    margin:0;
+    font-size:40px;
+    font-weight:800;
+    letter-spacing:-.03em;
+    line-height:1.08;
+    text-shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  .hero h1 em { font-style:normal; color:#a6dc62; }
+  .hero-tag {
+    margin:12px 0 0;
+    font-size:17px;
+    font-weight:800;
+    color:#fff;
+    letter-spacing:-.01em;
+  }
+  .feat { display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
+  .feat span {
+    font-size:12.5px;
+    font-weight:800;
+    padding:6px 11px;
+    border-radius:999px;
+    color:#c5f19a;
+    background:rgba(140,198,63,.12);
+    border:1px solid rgba(140,198,63,.4);
+  }
+  .hero-sub {
+    margin:8px 0 0;
+    max-width:460px;
+    font-size:16px;
+    font-weight:600;
+    line-height:1.5;
+    color:rgba(255,255,255,.86);
+  }
+  .hero-bar { position:relative; height:5px; background:linear-gradient(90deg, var(--lime) 0%, #24a87e 55%, var(--navy3) 100%); }
+
+  @media (max-width:640px) {
+    .hero {
+      background:
+        linear-gradient(180deg, rgba(4,16,43,.8) 0%, rgba(4,16,43,.35) 55%, rgba(4,16,43,.15) 100%),
+        url('hero.jpg') 35% center / cover no-repeat,
+        #04102b;
+    }
+    .hero-grid { min-height:300px; }
+    .hero-text { padding:16px 18px 22px; }
+    .hero-top { margin-bottom:18px; }
+    .logo-pill { padding:6px 10px 6px 6px; border-radius:14px; }
+    .logo-pill img { height:40px; }
+    .hero h1 { font-size:min(28px, 7.4vw); }
+    .hero-sub { font-size:14px; }
+    .hero-tag { font-size:15px; }
+    .feat span { font-size:11.5px; padding:5px 9px; }
+    .hero-kicker { font-size:12.5px; letter-spacing:.02em; }
+    .pill { font-size:12.5px; padding:6px 11px; }
+  }
+
+  /* Cards */
+  .card {
+    position:relative;
+    overflow:hidden;
+    background:#fff;
+    border-radius:24px;
+    margin-top:18px;
+    padding:30px 26px 26px;
+    box-shadow:0 18px 40px -18px rgba(4,16,43,.28);
+    border:1px solid rgba(4,16,43,.06);
+  }
+  .card::before {
+    content:'';
+    position:absolute;
+    left:0; right:0; top:0;
+    height:7px;
+    background:linear-gradient(90deg, var(--navy) 0%, var(--navy3) 100%);
+  }
+  .card.tone-green::before { background:linear-gradient(90deg, #1f7a38 0%, #8cc63f 100%); }
+  .card.tone-teal::before { background:linear-gradient(90deg, #0b6e6d 0%, #3ad4c8 100%); }
+  .sec-head {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:18px;
+    padding-bottom:12px;
+    border-bottom:1px solid #ebf0f6;
+  }
+  .sec-left { display:flex; align-items:center; gap:11px; }
+  .sec-num {
+    width:46px;
+    height:46px;
+    border-radius:14px;
+    background:linear-gradient(135deg, var(--navy) 0%, var(--navy3) 100%);
+    color:#fff;
+    font-size:16px;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex:none;
+    box-shadow:0 6px 14px -6px rgba(4,16,43,.5);
+  }
+  .sec-num.green { background:linear-gradient(135deg, var(--green2) 0%, var(--lime) 100%); }
+  .sec-num.teal { background:linear-gradient(135deg, var(--teal) 0%, #179b93 100%); }
+  .sec-title-wrap h3 { margin:0; font-size:24px; font-weight:800; color:var(--navy); letter-spacing:-.02em; }
+  .sec-title-wrap p { margin:3px 0 0; font-size:15px; font-weight:600; color:var(--muted); line-height:1.35; }
+  .count-badge {
+    font-size:14px;
+    font-weight:800;
+    padding:7px 12px;
+    border-radius:999px;
+    background:#f1f5f9;
+    color:var(--muted);
+    white-space:nowrap;
+    transition:all .2s;
+  }
+  .count-badge.active { background:var(--mint); color:var(--green2); }
+
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .f { margin-bottom:15px; }
+  .f:last-child { margin-bottom:0; }
+  label.l, .l {
+    display:block;
+    font-size:16px;
+    font-weight:800;
+    color:var(--navy);
+    margin-bottom:8px;
+  }
+  .l b { color:var(--err); }
+  .l small { font-weight:600; color:var(--muted); font-size:13.5px; }
+  .in { position:relative; }
+  .in svg {
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    width:20px;
+    height:20px;
+    color:#8e9cb2;
+    pointer-events:none;
+    transition:color .2s;
+  }
+  .in:focus-within svg { color:var(--green2); }
+  .in .cur {
+    position:absolute;
+    left:16px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:18px;
+    font-weight:800;
+    color:#8e9cb2;
+    pointer-events:none;
+  }
+  input[type=text], input[type=tel], input[type=email], textarea {
+    width:100%;
+    font:inherit;
+    font-size:17px;
+    font-weight:600;
+    color:var(--ink);
+    padding:15px 16px;
+    border:2px solid var(--line);
+    border-radius:14px;
+    background:#f8fafd;
+    outline:none;
+    transition:border-color .2s, box-shadow .2s, background .2s;
+  }
+  textarea { min-height:96px; resize:vertical; line-height:1.5; }
+  .in input { padding-left:48px; }
+  .in .cur + input { padding-left:40px; }
+  input:focus, textarea:focus {
+    border-color:var(--green);
+    background-color:#fff;
+    box-shadow:0 0 0 4px rgba(95,179,71,.16);
+  }
+  input.bad, .opts.bad {
+    border-color:var(--err);
+    box-shadow:0 0 0 4px rgba(217,48,37,.12);
+  }
+  ::placeholder { color:#a0acc0; font-weight:500; }
+
+  .divider { height:1px; background:#ebf0f6; margin:20px 0; }
+
+  /* Chip / tile options */
+  .opts { display:flex; flex-wrap:wrap; gap:9px; padding:2px; border-radius:14px; border:1.5px solid transparent; }
+  .opts.grid { display:grid; grid-template-columns:repeat(2, 1fr); }
+  .opt { position:relative; cursor:pointer; user-select:none; }
+  .opt input { position:absolute; opacity:0; pointer-events:none; }
+  .opt > span {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    height:100%;
+    padding:12px 16px;
+    border-radius:14px;
+    border:2px solid var(--line);
+    background:#fafcfe;
+    font-size:15.5px;
+    font-weight:700;
+    color:var(--navy);
+    line-height:1.3;
+    transition:transform .14s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+  }
+  .opt:hover > span { border-color:#b2c4da; background:#fff; transform:translateY(-1px); }
+  .opt i.mark {
+    flex:none;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    border:2px solid #b6c2d4;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:all .18s ease;
+  }
+  .opt input[type=checkbox] + span i.mark { border-radius:7px; }
+  .opt i.mark svg { width:12px; height:12px; stroke:#fff; stroke-width:3.2; opacity:0; transform:scale(.5); transition:all .18s ease; }
+  .opt input:checked + span {
+    border-color:var(--green);
+    background:linear-gradient(135deg, #f1faf0 0%, #e7f6e6 100%);
+    box-shadow:0 8px 18px -10px rgba(47,143,70,.45);
+  }
+  .opt input:checked + span i.mark { border-color:var(--green2); background:var(--green2); }
+  .opt input:checked + span i.mark svg { opacity:1; transform:scale(1); }
+  .opt input:focus-visible + span { box-shadow:0 0 0 4px rgba(95,179,71,.25); }
+
+  /* Sample load panels */
+  .howto {
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    background:linear-gradient(135deg, #eef8f8 0%, #e6f4f3 100%);
+    border:1.5px solid #bfe3e0;
+    border-radius:16px;
+    padding:13px 15px;
+    margin-bottom:16px;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--navy2);
+    line-height:1.5;
+  }
+  .howto svg { flex:none; width:22px; height:22px; color:var(--teal); margin-top:1px; }
+  .howto b { color:var(--teal); }
+  .panel {
+    border:2px solid var(--line);
+    border-radius:18px;
+    background:#fff;
+    margin-bottom:12px;
+    overflow:hidden;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .panel.filled { border-color:#9fd28b; box-shadow:0 10px 22px -14px rgba(47,143,70,.5); }
+  .panel.open { border-color:var(--teal); }
+  .panel-head {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 12px 12px 14px;
+    background:linear-gradient(135deg, #f7fafe 0%, #eef3f9 100%);
+  }
+  .panel.filled .panel-head { background:linear-gradient(135deg, #f3fbf1 0%, #e8f6e5 100%); }
+  .ph-toggle {
+    flex:1;
+    min-width:0;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border:0;
+    background:none;
+    padding:0;
+    font:inherit;
+    text-align:left;
+    cursor:pointer;
+    color:var(--navy);
+  }
+  .ph-ico {
+    flex:none;
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    background:linear-gradient(135deg, var(--navy) 0%, var(--navy3) 100%);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:14px;
+    font-weight:800;
+  }
+  .panel.filled .ph-ico { background:linear-gradient(135deg, var(--green2) 0%, var(--lime) 100%); }
+  .ph-name { min-width:0; }
+  .ph-name strong { display:block; font-size:16.5px; font-weight:800; line-height:1.25; }
+  .ph-name span { display:flex; align-items:center; gap:5px; font-size:13px; font-weight:700; color:var(--teal); margin-top:3px; }
+  .ph-name span svg { width:14px; height:14px; transition:transform .2s; }
+  .panel.open .ph-name span svg { transform:rotate(180deg); }
+  .ph-total { flex:none; width:150px; text-align:right; }
+  .ph-total label { display:block; font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
+  .num {
+    width:100%;
+    font:inherit;
+    font-size:18px;
+    font-weight:800;
+    text-align:center;
+    color:var(--navy);
+    padding:10px 8px;
+    border:2px solid var(--line);
+    border-radius:12px;
+    background:#fff;
+    outline:none;
+    transition:border-color .2s, box-shadow .2s, background .2s;
+  }
+  .num:focus { border-color:var(--green); box-shadow:0 0 0 4px rgba(95,179,71,.16); }
+  .num.has { border-color:var(--green); background:#f3fbf1; color:var(--green2); }
+  .ph-total .num { font-size:19px; padding:11px 8px; }
+
+  .panel-body { display:none; padding:6px 14px 14px; border-top:1px solid #e4ebf3; }
+  .panel.open .panel-body { display:block; animation:fadeIn .25s ease; }
+  .rows-head {
+    display:flex;
+    justify-content:space-between;
+    font-size:11.5px;
+    font-weight:800;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--muted);
+    padding:10px 4px 6px;
+  }
+  .trow {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:7px 4px;
+    border-bottom:1px dashed #e3e9f1;
+  }
+  .trow:last-of-type { border-bottom:0; }
+  .trow .tn { font-size:15px; font-weight:600; color:var(--ink); line-height:1.3; }
+  .trow .num { width:104px; font-size:16px; padding:8px 6px; flex:none; }
+  .trow.kit { background:#f3f7fc; border-radius:12px; border-bottom:0; margin-top:8px; padding:8px 4px 8px 10px; }
+  .trow.kit .tn { font-weight:800; color:var(--navy); }
+  .trow.kit .tn small { display:inline-block; margin-left:6px; font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--teal); background:#e2f3f2; padding:2px 7px; border-radius:999px; vertical-align:middle; }
+  .trow.target { padding-left:26px; position:relative; }
+  .trow.target::before { content:''; position:absolute; left:12px; top:50%; width:8px; height:2px; background:#b6c2d4; border-radius:2px; }
+  .trow.target .tn { font-size:14.5px; color:#2b3a52; }
+  .panel-foot {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-top:12px;
+    padding:10px 12px;
+    border-radius:12px;
+    background:#f7fafe;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--muted);
+  }
+  .panel-foot b { color:var(--green2); }
+  .panel-foot button {
+    border:0;
+    background:none;
+    font:inherit;
+    font-size:13.5px;
+    font-weight:800;
+    color:var(--teal);
+    cursor:pointer;
+    padding:4px 2px;
+  }
+  .grand {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:16px;
+    padding:16px 18px;
+    border-radius:16px;
+    background:linear-gradient(135deg, var(--navy) 0%, var(--navy3) 100%);
+    color:#fff;
+  }
+  .grand span { font-size:15px; font-weight:700; color:rgba(255,255,255,.85); }
+  .grand strong { font-size:26px; font-weight:800; color:#b6f08a; }
+  .grand small { font-size:13px; font-weight:700; color:rgba(255,255,255,.7); }
+
+  @media (max-width:600px) {
+    .grid2 { grid-template-columns:1fr; gap:0; }
+    .card { padding:24px 15px 20px; }
+    .sec-title-wrap h3 { font-size:21px; }
+    .sec-title-wrap p { font-size:14px; }
+    .sec-head { align-items:flex-start; }
+    .opts.grid { grid-template-columns:1fr; }
+    .panel-head { flex-wrap:wrap; padding:12px; }
+    .ph-total { width:100%; display:flex; align-items:center; gap:10px; text-align:left; }
+    .ph-total label { flex:1; margin:0; font-size:12px; }
+    .ph-total .num { width:132px; }
+    .trow .num { width:92px; }
+    .panel-body { padding:4px 10px 12px; }
+  }
+
+  .btn {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    border:0;
+    border-radius:16px;
+    padding:20px 22px;
+    font:inherit;
+    font-size:19px;
+    font-weight:800;
+    color:#fff;
+    cursor:pointer;
+    margin-top:18px;
+    background:linear-gradient(135deg, #1f7a38 0%, #3ea84a 55%, #149e78 100%);
+    box-shadow:0 14px 28px -12px rgba(4,16,43,.65);
+    transition:transform .14s ease, filter .18s ease;
+  }
+  .btn:hover { filter:brightness(1.07); transform:translateY(-1px); }
+  .btn:disabled { opacity:.65; cursor:default; transform:none; }
+  .btn.ghost { background:#fff; color:var(--navy); border:1.5px solid var(--line); box-shadow:none; margin-top:14px; }
+  .btn svg { width:18px; height:18px; }
+  .spin { width:18px; height:18px; border-radius:50%; border:2.5px solid rgba(255,255,255,.35); border-top-color:#fff; animation:sp .7s linear infinite; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+
+  .err { color:var(--err); font-size:15.5px; font-weight:700; margin-top:12px; text-align:center; }
+  .screen { display:none; }
+  .screen.show { display:block; animation:fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+  .thanks { text-align:center; padding:38px 24px 30px; }
+  .tick { width:88px; height:88px; margin:0 auto 16px; }
+  .tick circle { stroke:var(--green); stroke-width:4; fill:var(--mint); }
+  .tick path { stroke:var(--green2); stroke-width:6; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  .thanks h1 { font-size:32px; margin:0 0 12px; color:var(--navy); font-weight:800; }
+  .contact-banner {
+    background:linear-gradient(135deg, #edf8ee 0%, #e2f4e4 100%);
+    border:1.5px solid #b5dfb2;
+    border-radius:16px;
+    padding:15px 18px;
+    margin:14px auto 20px;
+    max-width:540px;
+    font-size:17px;
+    font-weight:700;
+    color:var(--navy);
+    line-height:1.55;
+  }
+  .contact-banner span { color:var(--green2); }
+  .summary { text-align:left; background:#f7fafe; border:1px solid #e5edf5; border-radius:16px; padding:16px 18px; font-size:15.5px; color:var(--navy2); }
+  .summary div { display:flex; justify-content:space-between; gap:14px; padding:7px 0; }
+  .summary div + div { border-top:1px dashed var(--line); }
+  .summary span:first-child { color:var(--muted); flex:none; font-weight:600; }
+  .summary span:last-child { font-weight:700; text-align:right; color:var(--ink); }
+
+  .foot { text-align:center; font-size:14px; color:var(--muted); margin-top:24px; letter-spacing:.02em; }
+  .foot b { color:var(--green2); font-weight:800; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="hero-top">
+          <div class="logo-pill"><img src="logo-white.png" alt="Bioinnovations"></div>
+        </div>
+        <h1>Tell Us Your Workflow.<br><em>We'll Build Around It.</em></h1>
+        <div class="meta-pills">
+          <span class="pill green"><i data-icon="cal"></i><span id="heroDate">Today</span></span>
+          <span class="pill"><i data-icon="lock"></i>Confidential</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bar"></div>
+  </div>
+
+  <section class="screen show" id="s1">
+
+    <!-- Sheet 1: Customer Info -->
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-left">
+          <div class="sec-num">01</div>
+          <div class="sec-title-wrap">
+            <h3>Customer Information</h3>
+            <p>So our application team can reach you</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="f">
+        <span class="l">Title</span>
+        <div class="opts" id="titleBox">
+          <label class="opt"><input type="radio" name="title" value="Dr."><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>Dr.</span></label>
+          <label class="opt"><input type="radio" name="title" value="Prof."><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>Prof.</span></label>
+          <label class="opt"><input type="radio" name="title" value="Mr."><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>Mr.</span></label>
+          <label class="opt"><input type="radio" name="title" value="Ms."><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>Ms.</span></label>
+          <label class="opt"><input type="radio" name="title" value="Mrs."><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>Mrs.</span></label>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="f">
+          <label class="l" for="name">Full Name <b>*</b></label>
+          <div class="in"><i data-icon="user"></i><input type="text" id="name" autocomplete="name" placeholder="Your full name"></div>
+        </div>
+        <div class="f">
+          <label class="l" for="designation">Designation</label>
+          <div class="in"><i data-icon="badge"></i><input type="text" id="designation" placeholder="e.g. HOD, Consultant, Lab Head"></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="f">
+          <label class="l" for="dept">Department</label>
+          <div class="in"><i data-icon="flask"></i><input type="text" id="dept" placeholder="e.g. Microbiology, Molecular Biology"></div>
+        </div>
+        <div class="f">
+          <label class="l" for="institute">Hospital / Organization <b>*</b></label>
+          <div class="in"><i data-icon="building"></i><input type="text" id="institute" autocomplete="organization" placeholder="Hospital, lab or institute"></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="f">
+          <label class="l" for="phone">Contact Number <b>*</b></label>
+          <div class="in"><i data-icon="phone"></i><input type="tel" id="phone" inputmode="tel" autocomplete="tel" placeholder="+91 98xxx xxxxx"></div>
+        </div>
+        <div class="f">
+          <label class="l" for="email">Email ID <b>*</b></label>
+          <div class="in"><i data-icon="mail"></i><input type="email" id="email" inputmode="email" autocomplete="email" placeholder="name@hospital.com"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card tone-green">
+      <div class="sec-head">
+        <div class="sec-left">
+          <div class="sec-num green">02</div>
+          <div class="sec-title-wrap">
+            <h3>Current MolDx Workflow</h3>
+            <p>Your infectious-disease molecular testing set-up today</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="f">
+        <span class="l">Your current infectious disease MolDx workflow</span>
+        <div class="opts" id="workflowBox">
+          <label class="opt"><input type="radio" name="workflow" value="Manual"><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>Manual</span></label>
+          <label class="opt"><input type="radio" name="workflow" value="Semi-automated"><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>Semi-automated</span></label>
+          <label class="opt"><input type="radio" name="workflow" value="Fully automated"><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>Fully automated</span></label>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="f">
+          <label class="l" for="extraction">Which extraction system / kit?</label>
+          <div class="in"><i data-icon="flask"></i><input type="text" id="extraction" placeholder="e.g. QIAcube, MagNA Pure, manual kit"></div>
+        </div>
+        <div class="f">
+          <label class="l" for="pcr_platform">Which qRT-PCR platform?</label>
+          <div class="in"><i data-icon="chip"></i><input type="text" id="pcr_platform" placeholder="e.g. QuantStudio, CFX96, Rotor-Gene"></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="f">
+        <span class="l">Are all your molecular diagnostic tests performed in-house?</span>
+        <div class="opts" id="modeBox">
+          <label class="opt"><input type="radio" name="testing_mode" value="Fully in-house"><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>Fully in-house</span></label>
+          <label class="opt"><input type="radio" name="testing_mode" value="Fully outsourced"><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>Fully outsourced</span></label>
+          <label class="opt"><input type="radio" name="testing_mode" value="In-house + Outsourced"><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>In-house + Outsourced</span></label>
+        </div>
+      </div>
+
+      <div class="f">
+        <span class="l">Is molecular diagnostic testing available 24 &times; 7 at your laboratory?</span>
+        <div class="opts" id="availBox">
+          <label class="opt"><input type="radio" name="available_24x7" value="Yes"><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>Yes</span></label>
+          <label class="opt"><input type="radio" name="available_24x7" value="No"><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>No</span></label>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="grid2">
+        <div class="f">
+          <label class="l" for="cpt_qual">Current average CPT (INR) &ndash; qualitative tests</label>
+          <div class="in"><span class="cur">&#8377;</span><input type="text" id="cpt_qual" inputmode="decimal" placeholder="Cost per test"></div>
+        </div>
+        <div class="f">
+          <label class="l" for="cpt_quant">Current average CPT (INR) &ndash; quantitative tests</label>
+          <div class="in"><span class="cur">&#8377;</span><input type="text" id="cpt_quant" inputmode="decimal" placeholder="Cost per test"></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="f">
+        <span class="l">Current challenges <small>(select all that apply)</small></span>
+        <div class="opts grid" id="challengeBox">
+          <label class="opt"><input type="checkbox" name="challenge" value="Requirement for multiple instruments"><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>Requirement for multiple instruments</span></label>
+          <label class="opt"><input type="checkbox" name="challenge" value="Limited test menu"><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>Limited test menu</span></label>
+          <label class="opt"><input type="checkbox" name="challenge" value="Dependency on batch processing"><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>Dependency on batch processing</span></label>
+          <label class="opt"><input type="checkbox" name="challenge" value="Difficulty accommodating urgent samples"><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>Difficulty accommodating urgent samples</span></label>
+          <label class="opt"><input type="checkbox" name="challenge" value="High manual intervention"><span><i class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7"/></svg></i>High manual intervention</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sheet 2: Sample Load -->
+    <div class="card tone-teal">
+      <div class="sec-head">
+        <div class="sec-left">
+          <div class="sec-num teal">03</div>
+          <div class="sec-title-wrap">
+            <h3>Monthly Sample Load</h3>
+            <p>Number of samples tested per month</p>
+          </div>
+        </div>
+        <span class="count-badge" id="panelCount">0 panels</span>
+      </div>
+
+      <div class="howto">
+        <i data-icon="info"></i>
+        <div>Enter the <b>total samples per month</b> in front of each panel you run. Tap <b>Show tests</b> to add the monthly count for the specific tests you perform within that panel.</div>
+      </div>
+
+      <div id="panels"></div>
+
+      <div class="grand">
+        <div><span>Total samples / month (all panels)</span><br><small id="grandHint">Enter panel totals above</small></div>
+        <strong id="grandTotal">0</strong>
+      </div>
+
+      <div class="f" style="margin-top:18px">
+        <label class="l" for="remarks">Remarks <small>(optional)</small></label>
+        <textarea id="remarks" placeholder="Any other tests, seasonal peaks, or specific requirement..."></textarea>
+      </div>
+
+      <div class="err" id="e1"></div>
+      <button class="btn" id="b1" type="button"><span>Submit Survey</span><i data-icon="send"></i></button>
+    </div>
+  </section>
+
+  <section class="screen" id="s2">
+    <div class="card thanks">
+      <svg class="tick" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg>
+      <h1 id="thanksTitle">Thank you!</h1>
+      <div class="contact-banner">
+        <span>Our application specialist will contact you</span> with a customised test-menu proposal for your lab.
+      </div>
+      <div class="summary" id="summary"></div>
+      <button class="btn ghost" id="bAgain" type="button">Submit another response</button>
+    </div>
+  </section>
+
+  <div class="foot"><b>BIOINNOVATIONS</b> &middot; Connecting Technologies to Life</div>
+</div>
+
+<script>
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyncmhFCsZaOSBEm634BWFQim9wrAdGr1Ii1W5Qq7TQesgfr8eIRSYrEJ3bUPk-n9ytwg/exec';
+
+  // Mirrors the "Sample Load" sheet: panel -> tests; kits (bold rows) carry their own targets.
+  var PANELS = [
+    { name: 'Immunocompromised Monitoring Panel', items: [
+      'CMV QUALITATIVE', 'CMV QUANTITATIVE', 'CMV RNA QUALITATIVE', 'CMV RNA QUANTITATIVE',
+      'EBV QUALITATIVE', 'EBV QUANTITATIVE', 'BKV QUALITATIVE', 'BKV QUANTITATIVE',
+      'VZV QUALITATIVE', 'VZV QUANTITATIVE', 'HSV1 QUALITATIVE', 'HSV1 QUANTITATIVE',
+      'HSV2 QUALITATIVE', 'HSV2 QUANTITATIVE', 'Parvovirus QUALITATIVE', 'Parvovirus QUANTITATIVE',
+      'Adenovirus QUALITATIVE', 'Adenovirus QUANTITATIVE', 'Enterovirus QUALITATIVE', 'Enterovirus QUANTITATIVE',
+      'JCV QUALITATIVE', 'JCV QUANTITATIVE', 'HHV6 QUALITATIVE', 'HHV6 QUANTITATIVE',
+      'HHV7 QUALITATIVE', 'HHV7 QUANTITATIVE', 'HHV8 QUALITATIVE', 'HHV8 QUANTITATIVE',
+      'HEV QUALITATIVE', 'HEV QUANTITATIVE', 'Toxoplasma g. QUALITATIVE',
+      'Aspergillus spp. QUALITATIVE', 'Aspergillus spp. QUANTITATIVE',
+      'Pneumocystis QUALITATIVE', 'Pneumocystis QUANTITATIVE', 'WNV QUALITATIVE', 'WNV QUANTITATIVE'
+    ]},
+    { name: 'Sexually Transmitted Infections (STIs)', items: [
+      { kit: 'STI Plus', targets: ['C. trachomatis', 'N. gonorrhoeae', 'M. genitalium', 'T. vaginalis'] },
+      { kit: 'Macrolide-R/MG', targets: ['M. genitalium', 'Macrolide resistance'] },
+      { kit: 'UroGen', targets: ['M. hominis', 'U. urealyticum', 'U. parvum'] },
+      { kit: 'HPV Plus', targets: ['HPV (16-31)', 'HPV (18-45)', 'HPV HR1 (33/52/58)', 'HPV HR2 (35/39/51/56/59/66/68)'] },
+      'HSV 1/2'
+    ]},
+    { name: 'Respiratory Infections', items: [
+      { kit: 'MTB EXTRA', targets: ['MTB Complex'] },
+      { kit: 'MDR/MTB', targets: ['MTB complex', 'Rifampicin resistance', 'Isoniazid resistance'] },
+      { kit: 'Respiratory Bacterial PLUS', targets: ['M. pneumoniae', 'C. pneumoniae', 'C. psittaci', 'L. pneumophila', 'Legionella spp'] },
+      { kit: 'Respiratory Viral PLUS', targets: ['FluA', 'FluB', 'RSV', 'hMPV'] },
+      { kit: 'SARS-CoV-2 PLUS', targets: ['FluA', 'FluB', 'RSV', 'SARS-CoV-2'] },
+      { kit: 'Bordetella', targets: ['B. pertussis', 'B. parapertussis', 'B. holmesii'] },
+      'Aspergillus spp. QUALITATIVE', 'Pneumocystis QUALITATIVE'
+    ]},
+    { name: 'Blood Borne Viruses', items: [
+      'HBV Qualitative / Quantitative', 'HCV Qualitative / Quantitative', 'HIV1 Qualitative / Quantitative'
+    ]},
+    { name: 'Meningitis & Encephalitis', items: [
+      { kit: 'Viral Essential 1', targets: ['HSV1', 'HSV2', 'VZV', 'HHV6 A/B'] },
+      { kit: 'Viral Essential 2', targets: ['Enterovirus', 'Parechovirus', 'Adenovirus'] },
+      { kit: 'Meningitis Bacterial', targets: ['N. meningitidis', 'S. pneumoniae', 'H. influenzae', 'H. influenzae type B'] }
+    ]},
+    { name: 'Healthcare-Associated Infections', items: [
+      { kit: 'CRE', targets: ['KPC', 'IMP-VIM-NDM', 'OXA'] },
+      { kit: 'MRSA/SA', targets: ['S. aureus', 'mecA/mecC'] },
+      { kit: 'C. difficile', targets: ['toxin A', 'toxin B'] },
+      { kit: 'ESBL', targets: ['CTX-M-1/15', 'CTX-M-9/14'] },
+      'Candida auris'
+    ]},
+    { name: 'Gastrointestinal Infections', items: [
+      { kit: 'GI Bacterial PLUS', targets: ['Campylobacter spp.', 'C. difficile (toxinB)', 'Salmonella spp.', 'Shigella spp.', 'Y. enterocolitica'] },
+      { kit: 'GI Viral PLUS', targets: ['Adenovirus (F40; F41)', 'Astrovirus', 'Norovirus (GI; GII)', 'Rotavirus', 'Sapovirus'] },
+      { kit: 'GI Parasitic PLUS', targets: ['Cryptosporidium spp.', 'Encephalitozoon spp.', 'E. histolytica', 'E. bieneusi', 'G. lamblia'] },
+      { kit: 'GI Norovirus PLUS', targets: ['Norovirus (GI; GII)'] }
+    ]},
+    { name: 'Genetics', items: [
+      { kit: 'Coagulation', targets: ['Factor II', 'Factor V', 'MTHFR'] },
+      { kit: 'HFE', targets: ['C282Y', 'H63D'] },
+      'HLA-B*27', 'LCT -13910C/T'
+    ]},
+    { name: 'Oncohematology', items: [
+      'BCR-ABL P210', 'BCR-ABL P190', 'BCR-ABL Dx'
+    ]}
+  ];
+
+  var ICONS = {
+    user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+    badge: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',
+    building: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+    flask: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/>',
+    chip: '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/>',
+    cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+    chev: '<path d="m6 9 6 6 6-6"/>',
+    send: '<path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/>'
+  };
+  function icon(name) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + '</svg>';
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  function $(id) { return document.getElementById(id); }
+  function val(id) { return $(id).value.trim(); }
+  function radioVal(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
+  function checkedVals(name) {
+    return Array.prototype.slice.call(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function (c) { return c.value; });
+  }
+  function toInt(v) { var n = parseInt(String(v).replace(/\D/g, ''), 10); return isNaN(n) ? 0 : n; }
+
+  // Build panels
+  (function renderPanels() {
+    var html = '';
+    PANELS.forEach(function (p, pi) {
+      var rows = '';
+      var testCount = 0;
+      p.items.forEach(function (it, ii) {
+        if (typeof it === 'string') {
+          testCount++;
+          rows += '<div class="trow test"><span class="tn">' + esc(it) + '</span>' +
+            '<input class="num t" type="text" inputmode="numeric" maxlength="7" placeholder="0" data-p="' + pi + '" data-level="test" data-test="' + esc(it) + '" aria-label="' + esc(it) + ' per month"></div>';
+        } else {
+          testCount++;
+          rows += '<div class="trow kit"><span class="tn">' + esc(it.kit) + '<small>KIT</small></span>' +
+            '<input class="num t" type="text" inputmode="numeric" maxlength="7" placeholder="0" data-p="' + pi + '" data-level="kit" data-test="' + esc(it.kit) + '" aria-label="' + esc(it.kit) + ' per month"></div>';
+          it.targets.forEach(function (t) {
+            testCount++;
+            rows += '<div class="trow target"><span class="tn">' + esc(t) + '</span>' +
+              '<input class="num t" type="text" inputmode="numeric" maxlength="7" placeholder="0" data-p="' + pi + '" data-level="target" data-kit="' + esc(it.kit) + '" data-test="' + esc(t) + '" aria-label="' + esc(t) + ' per month"></div>';
+          });
+        }
+      });
+      html += '<div class="panel" id="p' + pi + '">' +
+        '<div class="panel-head">' +
+          '<button class="ph-toggle" type="button" data-p="' + pi + '">' +
+            '<span class="ph-ico">' + String(pi + 1).padStart(2, '0') + '</span>' +
+            '<span class="ph-name"><strong>' + esc(p.name) + '</strong><span><em class="lbl" style="font-style:normal">Show tests</em> (' + testCount + ')' + icon('chev') + '</span></span>' +
+          '</button>' +
+          '<div class="ph-total"><label for="pt' + pi + '">Total / month</label>' +
+            '<input class="num pt" id="pt' + pi + '" type="text" inputmode="numeric" maxlength="7" placeholder="0" data-p="' + pi + '"></div>' +
+        '</div>' +
+        '<div class="panel-body">' +
+          '<div class="rows-head"><span>Pathogen / Test</span><span>Samples / month</span></div>' +
+          rows +
+          '<div class="panel-foot"><span>Tests entered: <b id="ps' + pi + '">0</b> / month</span><button type="button" data-close="' + pi + '">Hide tests</button></div>' +
+        '</div>' +
+      '</div>';
+    });
+    $('panels').innerHTML = html;
+  })();
+
+  document.querySelectorAll('i[data-icon]').forEach(function (el) { el.outerHTML = icon(el.dataset.icon); });
+
+  function togglePanel(pi, open) {
+    var el = $('p' + pi);
+    var on = open === undefined ? !el.classList.contains('open') : open;
+    el.classList.toggle('open', on);
+    el.querySelector('.lbl').textContent = on ? 'Hide tests' : 'Show tests';
+    if (!on) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  document.querySelectorAll('.ph-toggle').forEach(function (b) {
+    b.addEventListener('click', function () { togglePanel(+b.dataset.p); });
+  });
+  document.querySelectorAll('[data-close]').forEach(function (b) {
+    b.addEventListener('click', function () { togglePanel(+b.dataset.close, false); });
+  });
+
+  function refreshTotals() {
+    var grand = 0, filledPanels = 0;
+    PANELS.forEach(function (p, pi) {
+      var total = toInt($('pt' + pi).value);
+      var sum = 0, any = false;
+      document.querySelectorAll('.num.t[data-p="' + pi + '"]').forEach(function (inp) {
+        var n = toInt(inp.value);
+        if (inp.value !== '') any = true;
+        if (inp.dataset.level !== 'target') sum += n;
+      });
+      $('ps' + pi).textContent = sum;
+      var filled = total > 0 || any;
+      $('p' + pi).classList.toggle('filled', filled);
+      if (filled) filledPanels++;
+      grand += total;
+    });
+    $('grandTotal').textContent = grand.toLocaleString('en-IN');
+    $('grandHint').textContent = filledPanels ? filledPanels + ' panel' + (filledPanels > 1 ? 's' : '') + ' filled' : 'Enter panel totals above';
+    $('panelCount').textContent = filledPanels + ' panel' + (filledPanels === 1 ? '' : 's');
+    $('panelCount').classList.toggle('active', filledPanels > 0);
+  }
+
+  document.querySelectorAll('.num').forEach(function (inp) {
+    inp.addEventListener('input', function () {
+      var clean = inp.value.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+      if (clean !== inp.value) inp.value = clean;
+      inp.classList.toggle('has', clean !== '' && clean !== '0');
+      $('e1').textContent = '';
+      refreshTotals();
+    });
+  });
+  ['cpt_qual', 'cpt_quant'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      var clean = $(id).value.replace(/[^\d.]/g, '');
+      if (clean !== $(id).value) $(id).value = clean;
+    });
+  });
+
+  function initDate() {
+    var d = new Date();
+    $('heroDate').textContent = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+  initDate();
+
+  ['name', 'designation', 'dept', 'institute', 'phone', 'email'].forEach(function (id) {
+    $(id).addEventListener('input', function () { $(id).classList.remove('bad'); });
+  });
+
+  function bad(id, msg) {
+    $('e1').textContent = msg;
+    var el = $(id);
+    el.classList.add('bad');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (el.focus) el.focus();
+  }
+
+  function collectLoad() {
+    var entries = [], totals = [], lines = [];
+    PANELS.forEach(function (p, pi) {
+      var total = toInt($('pt' + pi).value);
+      var tests = [];
+      document.querySelectorAll('.num.t[data-p="' + pi + '"]').forEach(function (inp) {
+        if (inp.value === '') return;
+        var e = { panel: p.name, level: inp.dataset.level, test: inp.dataset.test, kit: inp.dataset.kit || '', month: toInt(inp.value) };
+        entries.push(e);
+        tests.push((e.kit ? e.kit + ' > ' : '') + e.test + ': ' + e.month);
+      });
+      if (total || tests.length) {
+        totals.push(p.name + ': ' + total);
+        entries.push({ panel: p.name, level: 'panel', test: '', kit: '', month: total });
+        lines.push('[' + p.name + '] TOTAL / month: ' + total + (tests.length ? '\n   ' + tests.join('\n   ') : ''));
+      }
+    });
+    return { entries: entries, totals: totals, text: lines.join('\n') };
+  }
+
+  $('b1').dataset.html = $('b1').innerHTML;
+  $('b1').addEventListener('click', function () {
+    $('e1').textContent = '';
+    if (!val('name')) return bad('name', 'Please enter your full name.');
+    if (!val('institute')) return bad('institute', 'Please enter your hospital / organization.');
+    if (val('phone').replace(/\D/g, '').length < 7) return bad('phone', 'Please enter a valid contact number.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email'))) return bad('email', 'Please check your email ID.');
+
+    var load = collectLoad();
+    if (!load.entries.length) {
+      $('e1').textContent = 'Please enter the monthly sample count for at least one panel.';
+      $('panels').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    var now = new Date();
+    var grand = PANELS.reduce(function (s, p, pi) { return s + toInt($('pt' + pi).value); }, 0);
+    var payload = {
+      date: now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0'),
+      submitted_at: now.toLocaleString('en-IN', { hour12: true }),
+      title: radioVal('title'),
+      name: val('name'),
+      designation: val('designation'),
+      dept: val('dept'),
+      institute: val('institute'),
+      phone: val('phone'),
+      email: val('email'),
+      workflow: radioVal('workflow'),
+      extraction: val('extraction'),
+      pcr_platform: val('pcr_platform'),
+      testing_mode: radioVal('testing_mode'),
+      available_24x7: radioVal('available_24x7'),
+      cpt_qual: val('cpt_qual'),
+      cpt_quant: val('cpt_quant'),
+      challenges: checkedVals('challenge').join(', '),
+      panel_totals: load.totals.join(' | '),
+      grand_total: String(grand),
+      sample_load: load.text,
+      sample_load_json: JSON.stringify(load.entries),
+      remarks: val('remarks')
+    };
+
+    var btn = $('b1');
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spin"></div><span>Submitting…</span>';
+
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
+      .catch(function () { throw new Error('Could not save. Please check your internet and try again.'); })
+      .then(function () {
+        var full = (payload.title ? payload.title + ' ' : '') + payload.name;
+        $('thanksTitle').textContent = 'Thank you, ' + full + '!';
+        var rows = [
+          ['Hospital / Org.', payload.institute],
+          ['Contact', payload.phone],
+          ['Panels filled', String(load.totals.length)],
+          ['Total samples / month', grand.toLocaleString('en-IN')]
+        ];
+        var box = $('summary');
+        box.innerHTML = '';
+        rows.forEach(function (r) {
+          var div = document.createElement('div');
+          var k = document.createElement('span'); k.textContent = r[0];
+          var v = document.createElement('span'); v.textContent = r[1];
+          div.appendChild(k); div.appendChild(v); box.appendChild(div);
+        });
+        $('s1').classList.remove('show');
+        $('s2').classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+      .catch(function (err) {
+        btn.disabled = false;
+        btn.innerHTML = btn.dataset.html;
+        $('e1').textContent = err.message || 'Could not save. Please try again.';
+      });
+  });
+
+  $('bAgain').addEventListener('click', function () {
+    document.querySelectorAll('#s1 input[type=text], #s1 input[type=tel], #s1 input[type=email], #s1 textarea').forEach(function (el) { el.value = ''; el.classList.remove('has', 'bad'); });
+    document.querySelectorAll('#s1 input[type=radio], #s1 input[type=checkbox]').forEach(function (el) { el.checked = false; });
+    document.querySelectorAll('.panel.open').forEach(function (el) { el.classList.remove('open'); el.querySelector('.lbl').textContent = 'Show tests'; });
+    refreshTotals();
+    $('b1').disabled = false;
+    $('b1').innerHTML = $('b1').dataset.html;
+    $('s2').classList.remove('show');
+    $('s1').classList.add('show');
+    initDate();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
