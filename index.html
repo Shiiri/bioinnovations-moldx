@@ -451,10 +451,13 @@
     border-bottom:1px dashed #e3e9f1;
   }
   .trow:last-of-type { border-bottom:0; }
-  .trow .tn { font-size:15px; font-weight:600; color:var(--ink); line-height:1.3; }
+  .trow .tn { flex:1; min-width:0; font-size:15px; font-weight:600; color:var(--ink); line-height:1.3; }
   .trow .num { width:104px; font-size:16px; padding:8px 6px; flex:none; }
-  .trow.kit { background:#f3f7fc; border-radius:12px; border-bottom:0; margin-top:8px; padding:8px 4px 8px 10px; }
+  .trow.kit { background:#f3f7fc; border-radius:12px; border-bottom:0; margin-top:8px; padding:10px 8px 10px 12px; }
   .trow.kit .tn { font-weight:800; color:var(--navy); }
+  .wf-box[hidden] { display:none !important; }
+  .trow.kit .orgs { display:block; margin-top:5px; font-size:13px; font-weight:600; color:#4d5d72; line-height:1.45; }
+  .trow.kit .orgs i { font-style:normal; color:#9fb0c6; margin:0 6px; }
   .trow.kit .tn small { display:inline-block; margin-left:6px; font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--teal); background:#e2f3f2; padding:2px 7px; border-radius:999px; vertical-align:middle; }
   .trow.target { padding-left:26px; position:relative; }
   .trow.target::before { content:''; position:absolute; left:12px; top:50%; width:8px; height:2px; background:#b6c2d4; border-radius:2px; }
@@ -670,7 +673,7 @@
         </div>
       </div>
 
-      <div class="grid2">
+      <div class="grid2 wf-box" id="manualBox" hidden>
         <div class="f">
           <label class="l" for="extraction">Which extraction system / kit?</label>
           <div class="in"><i data-icon="flask"></i><input type="text" id="extraction" placeholder="e.g. QIAcube, MagNA Pure, manual kit"></div>
@@ -679,6 +682,11 @@
           <label class="l" for="pcr_platform">Which qRT-PCR platform?</label>
           <div class="in"><i data-icon="chip"></i><input type="text" id="pcr_platform" placeholder="e.g. QuantStudio, CFX96, Rotor-Gene"></div>
         </div>
+      </div>
+
+      <div class="f wf-box" id="autoBox" hidden>
+        <label class="l" for="machine">Which system / instrument do you use?</label>
+        <div class="in"><i data-icon="chip"></i><input type="text" id="machine" placeholder="Name of the system"></div>
       </div>
 
       <div class="divider"></div>
@@ -882,13 +890,9 @@
             '<input class="num t" type="text" inputmode="numeric" maxlength="7" placeholder="0" data-p="' + pi + '" data-level="test" data-test="' + esc(it) + '" aria-label="' + esc(it) + ' per month"></div>';
         } else {
           testCount++;
-          rows += '<div class="trow kit"><span class="tn">' + esc(it.kit) + '<small>KIT</small></span>' +
+          rows += '<div class="trow kit"><span class="tn">' + esc(it.kit) + '<small>KIT</small>' +
+            '<span class="orgs">' + it.targets.map(esc).join('<i>·</i>') + '</span></span>' +
             '<input class="num t" type="text" inputmode="numeric" maxlength="7" placeholder="0" data-p="' + pi + '" data-level="kit" data-test="' + esc(it.kit) + '" aria-label="' + esc(it.kit) + ' per month"></div>';
-          it.targets.forEach(function (t) {
-            testCount++;
-            rows += '<div class="trow target"><span class="tn">' + esc(t) + '</span>' +
-              '<input class="num t" type="text" inputmode="numeric" maxlength="7" placeholder="0" data-p="' + pi + '" data-level="target" data-kit="' + esc(it.kit) + '" data-test="' + esc(t) + '" aria-label="' + esc(t) + ' per month"></div>';
-          });
         }
       });
       html += '<div class="panel" id="p' + pi + '">' +
@@ -1030,8 +1034,8 @@
       phone: val('phone'),
       email: val('email'),
       workflow: radioVal('workflow'),
-      extraction: val('extraction'),
-      pcr_platform: val('pcr_platform'),
+      extraction: radioVal('workflow') === 'Manual' ? val('extraction') : '',
+      pcr_platform: radioVal('workflow') === 'Manual' ? val('pcr_platform') : val('machine'),
       testing_mode: radioVal('testing_mode'),
       available_24x7: radioVal('available_24x7'),
       cpt_qual: val('cpt_qual'),
@@ -1083,11 +1087,19 @@
       });
   });
 
+  function syncWorkflow() {
+    var w = radioVal('workflow');
+    $('manualBox').hidden = w !== 'Manual';
+    $('autoBox').hidden = !(w === 'Semi-automated' || w === 'Fully automated');
+  }
+  document.querySelectorAll('input[name="workflow"]').forEach(function (r) { r.addEventListener('change', syncWorkflow); });
+
   $('bAgain').addEventListener('click', function () {
     document.querySelectorAll('#s1 input[type=text], #s1 input[type=tel], #s1 input[type=email], #s1 textarea').forEach(function (el) { el.value = ''; el.classList.remove('has', 'bad'); });
     document.querySelectorAll('#s1 input[type=radio], #s1 input[type=checkbox]').forEach(function (el) { el.checked = false; });
     document.querySelectorAll('.panel.open').forEach(function (el) { el.classList.remove('open'); el.querySelector('.lbl').textContent = 'Show tests'; });
     refreshTotals();
+    syncWorkflow();
     $('b1').disabled = false;
     $('b1').innerHTML = $('b1').dataset.html;
     $('s2').classList.remove('show');
