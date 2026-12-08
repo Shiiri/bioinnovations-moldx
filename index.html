@@ -816,6 +816,8 @@
 
 <script>
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyncmhFCsZaOSBEm634BWFQim9wrAdGr1Ii1W5Qq7TQesgfr8eIRSYrEJ3bUPk-n9ytwg/exec';
+  // customersupport@ mailer — sends customer their filled answers (not a thank-you card).
+  var MAILER_URL = 'https://script.google.com/macros/s/AKfycbyt4EVLDgVPKcyasY3uc1yQnXnMc6kYoUmGoICAzHnQloJWeTGnxi1lMJJ93eawMccWjw/exec';
   // Netlify Forms on *.netlify.app; Google Sheet still receives every submit (GitHub Pages + Netlify).
   var ON_NETLIFY = /netlify\.app$|netlify\.com$|localhost$|^127\.0\.0\.1$/.test(location.hostname);
 
@@ -1095,7 +1097,7 @@
     body.set('bot', '');
     Object.keys(payload).forEach(function (k) { body.set(k, payload[k]); });
 
-    // Fire Sheet + Netlify; never block thank-you on Forms 404 (detection off).
+    // Fire Sheet + full-answer mailer + Netlify; never block thank-you UI.
     try {
       fetch(APPS_SCRIPT_URL, {
         method: 'POST',
@@ -1103,6 +1105,15 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       }).catch(function () {});
+      // Direct: send EVERY filled field to customersupport@ mailer → customer inbox.
+      if (MAILER_URL && payload.email) {
+        fetch(MAILER_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).catch(function () {});
+      }
       if (ON_NETLIFY) {
         fetch('/__forms.html', {
           method: 'POST',
