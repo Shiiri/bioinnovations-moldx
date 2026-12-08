@@ -1095,30 +1095,31 @@
     body.set('bot', '');
     Object.keys(payload).forEach(function (k) { body.set(k, payload[k]); });
 
-    var tasks = [];
-    if (ON_NETLIFY) {
-      tasks.push(
-        fetch('/', {
+    // Netlify Forms (when detection is on) + always Google Sheet.
+    // Sheet is the source of truth; Netlify 404 (forms off) must not block submit.
+    var sheetOk = fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    var netlifyOk = ON_NETLIFY
+      ? fetch('/__forms.html', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: body.toString()
         }).then(function (r) {
-          if (!r.ok) throw new Error('Could not save. Please try again.');
-        })
-      );
-    }
-    tasks.push(
-      fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      }).catch(function () {
-        if (!ON_NETLIFY) throw new Error('Could not save. Please check your internet and try again.');
-      })
-    );
+          if (r.ok) return true;
+          // Fallback to site root if skeleton path is blocked
+          return fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body.toString()
+          }).then(function (r2) { return r2.ok; }).catch(function () { return false; });
+        }).catch(function () { return false; })
+      : Promise.resolve(false);
 
-    Promise.all(tasks)
+    Promise.all([sheetOk, netlifyOk])
       .then(function () {
         var full = (payload.title ? payload.title + ' ' : '') + payload.name;
         $('thanksTitle').textContent = 'Thank you, ' + full + '!';
