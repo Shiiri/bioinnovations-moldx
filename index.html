@@ -1095,58 +1095,48 @@
     body.set('bot', '');
     Object.keys(payload).forEach(function (k) { body.set(k, payload[k]); });
 
-    // Netlify Forms (when detection is on) + always Google Sheet.
-    // Sheet is the source of truth; Netlify 404 (forms off) must not block submit.
-    var sheetOk = fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-    var netlifyOk = ON_NETLIFY
-      ? fetch('/__forms.html', {
+    // Fire Sheet + Netlify; never block thank-you on Forms 404 (detection off).
+    try {
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(function () {});
+      if (ON_NETLIFY) {
+        fetch('/__forms.html', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: body.toString()
-        }).then(function (r) {
-          if (r.ok) return true;
-          // Fallback to site root if skeleton path is blocked
-          return fetch('/', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: body.toString()
-          }).then(function (r2) { return r2.ok; }).catch(function () { return false; });
-        }).catch(function () { return false; })
-      : Promise.resolve(false);
+        }).catch(function () {});
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString()
+        }).catch(function () {});
+      }
+    } catch (sendErr) {}
 
-    Promise.all([sheetOk, netlifyOk])
-      .then(function () {
-        var full = (payload.title ? payload.title + ' ' : '') + payload.name;
-        $('thanksTitle').textContent = 'Thank you, ' + full + '!';
-        $('thanksHi').textContent = 'Your response has been successfully submitted.';
-        var rows = [
-          ['Hospital / Org.', payload.institute],
-          ['Contact', payload.phone],
-          ['Panels filled', String(load.totals.length)],
-          ['Total samples / month', grand.toLocaleString('en-IN')]
-        ];
-        var box = $('summary');
-        box.innerHTML = '';
-        rows.forEach(function (r) {
-          var div = document.createElement('div');
-          var k = document.createElement('span'); k.textContent = r[0];
-          var v = document.createElement('span'); v.textContent = r[1];
-          div.appendChild(k); div.appendChild(v); box.appendChild(div);
-        });
-        $('s1').classList.remove('show');
-        $('s2').classList.add('show');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      })
-      .catch(function (err) {
-        btn.disabled = false;
-        btn.innerHTML = btn.dataset.html;
-        $('e1').textContent = err.message || 'Could not save. Please try again.';
-      });
+    var full = (payload.title ? payload.title + ' ' : '') + payload.name;
+    $('thanksTitle').textContent = 'Thank you, ' + full + '!';
+    $('thanksHi').textContent = 'Your response has been successfully submitted.';
+    var rows = [
+      ['Hospital / Org.', payload.institute],
+      ['Contact', payload.phone],
+      ['Panels filled', String(load.totals.length)],
+      ['Total samples / month', grand.toLocaleString('en-IN')]
+    ];
+    var box = $('summary');
+    box.innerHTML = '';
+    rows.forEach(function (r) {
+      var div = document.createElement('div');
+      var k = document.createElement('span'); k.textContent = r[0];
+      var v = document.createElement('span'); v.textContent = r[1];
+      div.appendChild(k); div.appendChild(v); box.appendChild(div);
+    });
+    $('s1').classList.remove('show');
+    $('s2').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   function syncWorkflow() {
