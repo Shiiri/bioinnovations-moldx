@@ -577,6 +577,34 @@
 </head>
 <body>
 
+<!-- Netlify form detection (static skeleton). Live UI posts these fields via AJAX. -->
+<form name="bioinnovations-moldx" method="POST" action="/" data-netlify="true" netlify-honeypot="bot" hidden>
+  <input name="form-name" value="bioinnovations-moldx">
+  <input name="date">
+  <input name="submitted_at">
+  <input name="title">
+  <input name="name">
+  <input name="designation">
+  <input name="dept">
+  <input name="institute">
+  <input name="phone">
+  <input name="email">
+  <input name="workflow">
+  <input name="extraction">
+  <input name="pcr_platform">
+  <input name="testing_mode">
+  <input name="available_24x7">
+  <input name="cpt_qual">
+  <input name="cpt_quant">
+  <input name="challenges">
+  <input name="panel_totals">
+  <input name="grand_total">
+  <textarea name="sample_load"></textarea>
+  <textarea name="sample_load_json"></textarea>
+  <textarea name="remarks"></textarea>
+  <input name="bot">
+</form>
+
 <div class="wrap">
   <div class="hero">
     <div class="hero-grid">
@@ -788,7 +816,8 @@
 
 <script>
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyncmhFCsZaOSBEm634BWFQim9wrAdGr1Ii1W5Qq7TQesgfr8eIRSYrEJ3bUPk-n9ytwg/exec';
-  var MAILER_URL = 'https://script.google.com/macros/s/AKfycbyt4EVLDgVPKcyasY3uc1yQnXnMc6kYoUmGoICAzHnQloJWeTGnxi1lMJJ93eawMccWjw/exec';
+  // Netlify Forms on *.netlify.app; Google Sheet still receives every submit (GitHub Pages + Netlify).
+  var ON_NETLIFY = /netlify\.app$|netlify\.com$|localhost$|^127\.0\.0\.1$/.test(location.hostname);
 
   // Mirrors the "Sample Load" sheet: panel -> tests; kits (bold rows) carry their own targets.
   var PANELS = [
@@ -1061,60 +1090,35 @@
     btn.disabled = true;
     btn.innerHTML = '<div class="spin"></div><span>Submitting…</span>';
 
-    // Thank-you mail: browser POST is unreliable (Apps Script 302 strips body).
-    // Primary path = Sheet backend UrlFetch → mailer (customersupport@).
-    // Backup = hidden form POST (e.parameter) so customer email is never hardcoded.
-    if (MAILER_URL && payload.email) {
-      try {
-        var iframe = document.createElement('iframe');
-        iframe.name = 'moldx_mailer_' + Date.now();
-        iframe.style.cssText = 'display:none;width:0;height:0;border:0';
-        document.body.appendChild(iframe);
-        var form = document.createElement('form');
-        form.method = 'POST';
-        form.action = MAILER_URL;
-        form.target = iframe.name;
-        form.acceptCharset = 'UTF-8';
-        [['email', payload.email], ['title', payload.title || ''], ['name', payload.name || ''], ['institute', payload.institute || '']].forEach(function (pair) {
-          var input = document.createElement('input');
-          input.type = 'hidden';
-          input.name = pair[0];
-          input.value = pair[1];
-          form.appendChild(input);
-        });
-        document.body.appendChild(form);
-        form.submit();
-        setTimeout(function () {
-          try { document.body.removeChild(form); } catch (e1) {}
-          try { document.body.removeChild(iframe); } catch (e2) {}
-        }, 12000);
-      } catch (eMail) {}
-      try {
-        var mailBody = JSON.stringify({
-          email: payload.email,
-          title: payload.title || '',
-          name: payload.name || '',
-          institute: payload.institute || ''
-        });
-        if (navigator.sendBeacon) {
-          navigator.sendBeacon(MAILER_URL, new Blob([mailBody], { type: 'text/plain;charset=UTF-8' }));
-        }
-        fetch(MAILER_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: mailBody
-        }).catch(function () {});
-      } catch (eMail2) {}
-    }
+    var body = new URLSearchParams();
+    body.set('form-name', 'bioinnovations-moldx');
+    body.set('bot', '');
+    Object.keys(payload).forEach(function (k) { body.set(k, payload[k]); });
 
-    fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    })
-      .catch(function () { throw new Error('Could not save. Please check your internet and try again.'); })
+    var tasks = [];
+    if (ON_NETLIFY) {
+      tasks.push(
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString()
+        }).then(function (r) {
+          if (!r.ok) throw new Error('Could not save. Please try again.');
+        })
+      );
+    }
+    tasks.push(
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(function () {
+        if (!ON_NETLIFY) throw new Error('Could not save. Please check your internet and try again.');
+      })
+    );
+
+    Promise.all(tasks)
       .then(function () {
         var full = (payload.title ? payload.title + ' ' : '') + payload.name;
         $('thanksTitle').textContent = 'Thank you, ' + full + '!';
