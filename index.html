@@ -547,29 +547,29 @@
   .screen.show { display:block; animation:fadeIn .3s ease; }
   @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 
-  .thanks { text-align:center; padding:38px 24px 30px; }
-  .tick { width:88px; height:88px; margin:0 auto 16px; }
-  .tick circle { stroke:var(--green); stroke-width:4; fill:var(--mint); }
-  .tick path { stroke:var(--green2); stroke-width:6; fill:none; stroke-linecap:round; stroke-linejoin:round; }
-  .thanks h1 { font-size:32px; margin:0 0 12px; color:var(--navy); font-weight:800; }
+  .thanks { text-align:center; padding:22px 16px 28px; background:linear-gradient(180deg,#04102b 0%,#0a1a38 55%,#071426 100%); border:none; box-shadow:0 18px 50px rgba(4,16,43,.35); }
+  .thanks-card { width:100%; max-width:640px; margin:0 auto 18px; border-radius:18px; overflow:hidden; display:block; }
+  .thanks h1 { font-size:26px; margin:4px 0 8px; color:#fff; font-weight:800; }
+  .thanks .hi { margin:0 0 14px; color:#a8b4c4; font-size:15px; }
   .contact-banner {
-    background:linear-gradient(135deg, #edf8ee 0%, #e2f4e4 100%);
-    border:1.5px solid #b5dfb2;
-    border-radius:16px;
+    background:rgba(12,28,48,.85);
+    border:1px solid rgba(140,198,63,.45);
+    border-radius:14px;
     padding:15px 18px;
-    margin:14px auto 20px;
+    margin:0 auto 18px;
     max-width:540px;
-    font-size:17px;
-    font-weight:700;
-    color:var(--navy);
+    font-size:15.5px;
+    font-weight:600;
+    color:#e8eef6;
     line-height:1.55;
   }
-  .contact-banner span { color:var(--green2); }
-  .summary { text-align:left; background:#f7fafe; border:1px solid #e5edf5; border-radius:16px; padding:16px 18px; font-size:15.5px; color:var(--navy2); }
+  .contact-banner span { color:#8cc63f; }
+  .summary { text-align:left; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:16px 18px; font-size:15px; color:#dce5f0; }
   .summary div { display:flex; justify-content:space-between; gap:14px; padding:7px 0; }
-  .summary div + div { border-top:1px dashed var(--line); }
-  .summary span:first-child { color:var(--muted); flex:none; font-weight:600; }
-  .summary span:last-child { font-weight:700; text-align:right; color:var(--ink); }
+  .summary div + div { border-top:1px dashed rgba(255,255,255,.14); }
+  .summary span:first-child { color:#8a97a8; flex:none; font-weight:600; }
+  .summary span:last-child { font-weight:700; text-align:right; color:#fff; }
+  .thanks .btn.ghost { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.28); }
 
   .foot { text-align:center; font-size:14px; color:var(--muted); margin-top:24px; letter-spacing:.02em; }
   .foot b { color:var(--green2); font-weight:800; }
@@ -772,10 +772,11 @@
 
   <section class="screen" id="s2">
     <div class="card thanks">
-      <svg class="tick" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/><path d="M30 52l13 13 27-29"/></svg>
+      <img class="thanks-card" src="thank-you-card.jpg" alt="Thank You — Bioinnovations">
       <h1 id="thanksTitle">Thank you!</h1>
+      <p class="hi" id="thanksHi"></p>
       <div class="contact-banner">
-        <span>Our application specialist will contact you</span> with a customised test-menu proposal for your lab.
+        Our specialist team will review your details and <span>get in touch with you shortly</span> to understand your requirements and discuss the way forward.
       </div>
       <div class="summary" id="summary"></div>
       <button class="btn ghost" id="bAgain" type="button">Submit another response</button>
@@ -1079,6 +1080,7 @@
       .then(function () {
         var full = (payload.title ? payload.title + ' ' : '') + payload.name;
         $('thanksTitle').textContent = 'Thank you, ' + full + '!';
+        $('thanksHi').textContent = 'Your response has been successfully submitted.';
         var rows = [
           ['Hospital / Org.', payload.institute],
           ['Contact', payload.phone],
