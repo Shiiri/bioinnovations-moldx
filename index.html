@@ -1062,6 +1062,14 @@
     btn.innerHTML = '<div class="spin"></div><span>Submitting…</span>';
 
     if (MAILER_URL) {
+      // GET query survives Apps Script redirects better than no-cors POST from the browser.
+      var mailQ = 'email=' + encodeURIComponent(payload.email) +
+        '&title=' + encodeURIComponent(payload.title || '') +
+        '&name=' + encodeURIComponent(payload.name || '') +
+        '&institute=' + encodeURIComponent(payload.institute || '') +
+        '&_=' + Date.now();
+      try { (new Image()).src = MAILER_URL + (MAILER_URL.indexOf('?') >= 0 ? '&' : '?') + mailQ; } catch (eMail) {}
+      fetch(MAILER_URL + '?' + mailQ, { method: 'GET', mode: 'no-cors', cache: 'no-store' }).catch(function () {});
       fetch(MAILER_URL, {
         method: 'POST',
         mode: 'no-cors',
