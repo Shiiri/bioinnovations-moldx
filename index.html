@@ -1061,21 +1061,51 @@
     btn.disabled = true;
     btn.innerHTML = '<div class="spin"></div><span>Submitting…</span>';
 
-    if (MAILER_URL) {
-      // GET query survives Apps Script redirects better than no-cors POST from the browser.
-      var mailQ = 'email=' + encodeURIComponent(payload.email) +
-        '&title=' + encodeURIComponent(payload.title || '') +
-        '&name=' + encodeURIComponent(payload.name || '') +
-        '&institute=' + encodeURIComponent(payload.institute || '') +
-        '&_=' + Date.now();
-      try { (new Image()).src = MAILER_URL + (MAILER_URL.indexOf('?') >= 0 ? '&' : '?') + mailQ; } catch (eMail) {}
-      fetch(MAILER_URL + '?' + mailQ, { method: 'GET', mode: 'no-cors', cache: 'no-store' }).catch(function () {});
-      fetch(MAILER_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ title: payload.title, name: payload.name, email: payload.email, institute: payload.institute })
-      }).catch(function () {});
+    // Thank-you mail: browser POST is unreliable (Apps Script 302 strips body).
+    // Primary path = Sheet backend UrlFetch → mailer (customersupport@).
+    // Backup = hidden form POST (e.parameter) so customer email is never hardcoded.
+    if (MAILER_URL && payload.email) {
+      try {
+        var iframe = document.createElement('iframe');
+        iframe.name = 'moldx_mailer_' + Date.now();
+        iframe.style.cssText = 'display:none;width:0;height:0;border:0';
+        document.body.appendChild(iframe);
+        var form = document.createElement('form');
+        form.method = 'POST';
+        form.action = MAILER_URL;
+        form.target = iframe.name;
+        form.acceptCharset = 'UTF-8';
+        [['email', payload.email], ['title', payload.title || ''], ['name', payload.name || ''], ['institute', payload.institute || '']].forEach(function (pair) {
+          var input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = pair[0];
+          input.value = pair[1];
+          form.appendChild(input);
+        });
+        document.body.appendChild(form);
+        form.submit();
+        setTimeout(function () {
+          try { document.body.removeChild(form); } catch (e1) {}
+          try { document.body.removeChild(iframe); } catch (e2) {}
+        }, 12000);
+      } catch (eMail) {}
+      try {
+        var mailBody = JSON.stringify({
+          email: payload.email,
+          title: payload.title || '',
+          name: payload.name || '',
+          institute: payload.institute || ''
+        });
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(MAILER_URL, new Blob([mailBody], { type: 'text/plain;charset=UTF-8' }));
+        }
+        fetch(MAILER_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: mailBody
+        }).catch(function () {});
+      } catch (eMail2) {}
     }
 
     fetch(APPS_SCRIPT_URL, {
